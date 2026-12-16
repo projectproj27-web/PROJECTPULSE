@@ -1,0 +1,6 @@
+{
+  "name": "ProjectPulse",
+  "description": "Integrated Project Monitoring System for organizations, project teams, and institutions with real-time progress tracking, explainable health scoring, early delay detection, workload analytics, reporting, and AI-assisted insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
