@@ -126,3 +126,15 @@ npm start
 1. Ensure `README.md` and `.gitignore` are present in the repository root (already included).
 2. Click the **GitHub** integration button in AI Studio (or run `git init`, add your remote repository, commit, and push).
 3. Never commit `.env` files containing real API keys—only commit `.env.example`.
+
+---
+
+## Deploying to Vercel
+
+1. Import your GitHub repository in **Vercel** (Framework Preset: **Vite**, Build Command: `npm run build`, Output Directory: `dist`).
+2. Add `GEMINI_API_KEY` (optional, for AI Project Assistant) in **Vercel -> Project Settings -> Environment Variables**.
+3. **Authorize your Vercel domain in Firebase Authentication** (required so Google Sign-In is not denied):
+   - Open [Firebase Console -> Authentication -> Settings -> Authorized domains](https://console.firebase.google.com/project/gen-lang-client-0907486244/authentication/settings).
+   - Click **Add domain** and add your Vercel domain (e.g. `your-app.vercel.app`) plus any custom domain.
+4. `vercel.json` and `api/ai/assist.ts` are included so SPA routes and the AI assistant endpoint work on Vercel automatically.
+

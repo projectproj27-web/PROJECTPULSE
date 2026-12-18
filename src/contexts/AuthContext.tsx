@@ -113,9 +113,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoginError(null);
     try {
       await signInWithGoogle();
-    } catch (err) {
+    } catch (err: unknown) {
       console.error('Sign in failed:', err);
-      setLoginError('Sign-in was cancelled or failed. Please try again.');
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code: unknown }).code)
+          : '';
+      if (code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setLoginError(
+          `Domain "${host}" is not authorized for Google Sign-In. Add "${host}" under Firebase Console -> Authentication -> Settings -> Authorized domains.`,
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setLoginError('Sign-in popup was blocked by your browser. Allow popups for this site and try again.');
+      } else if (code === 'auth/popup-closed-by-user') {
+        setLoginError('Sign-in popup was closed before completing login.');
+      } else {
+        setLoginError('Sign-in failed. Verify Google sign-in is enabled and this domain is authorized in Firebase.');
+      }
     }
   };
 
